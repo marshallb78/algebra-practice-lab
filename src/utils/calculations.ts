@@ -197,11 +197,12 @@ export function calculateClickPower(
   // Multiplicative Live Event & Friday 2x Stacking
   const { combinedMult: liveMultiplier } = getCombinedLiveMultiplier(liveOptions);
 
-  // Pets removed in Season 3 (Marvel); top 3 unlocked skins form your Hero Strike Team!
-  const squadBonus =
-    state.currentSeasonId === 'season3_marvel'
-      ? getHeroSquadSummary(state.unlockedSkins, state.equippedSkin)
-      : null;
+  // Pets removed in Season 3+ (Marvel): top 3 unlocked skins form your Hero Strike Team!
+  const seasonNum = parseInt((state.currentSeasonId || '').replace('season_', ''), 10);
+  const isMarvelSeason = Number.isFinite(seasonNum) && seasonNum >= 3;
+  const squadBonus = isMarvelSeason
+    ? getHeroSquadSummary(state.unlockedSkins, state.equippedSkin)
+    : null;
   const squadClickMult = squadBonus ? 1 + squadBonus.clickBonusPct : 1.0;
 
   const rawTotalPower =
@@ -257,10 +258,11 @@ export function calculateCPS(state: GameState, liveOptions?: LiveMultiplierOptio
   // Multiplicative Live Event & Friday 2x Stacking
   const { combinedMult: liveMultiplier } = getCombinedLiveMultiplier(liveOptions);
 
-  const squadBonus =
-    state.currentSeasonId === 'season3_marvel'
-      ? getHeroSquadSummary(state.unlockedSkins, state.equippedSkin)
-      : null;
+  const seasonNum = parseInt((state.currentSeasonId || '').replace('season_', ''), 10);
+  const isMarvelSeason = Number.isFinite(seasonNum) && seasonNum >= 3;
+  const squadBonus = isMarvelSeason
+    ? getHeroSquadSummary(state.unlockedSkins, state.equippedSkin)
+    : null;
   const squadCpsMult = squadBonus ? 1 + squadBonus.cpsBonusPct : 1.0;
 
   return clampFiniteCoinAmount(

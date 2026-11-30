@@ -244,7 +244,7 @@ export const SnapDustCutsceneModal: React.FC<SnapDustCutsceneModalProps> = ({
           <p className="text-xs font-bold text-rose-300 mt-1">
             {isPreview
               ? 'Preview Mode — Coins, Upgrades & Leaderboard stay untouched.'
-              : 'Your Coins, Upgrades & Leaderboard Total were wiped to 0! Your Gems & Skins are safe.'}
+              : 'Your Coins, Upgrades, Ascension, Infinity Stones & Leaderboard Total were wiped to 0! Your Gems & Skins are safe.'}
           </p>
         </div>
 

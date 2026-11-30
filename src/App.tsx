@@ -92,6 +92,8 @@ import {
   broadcastMatthewTokenPull,
   clearGlobalLiveEvent,
   extractLatestPendingSnapFromStore,
+  extractAllPendingSnapIdsFromStore,
+  markSnapIdsProcessed,
   fetchLatestMatthewTokenBroadcast,
   subscribeToGlobalEventsRealtime,
   summonGlobalLiveEvent,
@@ -1256,12 +1258,14 @@ export function App() {
 
       const currUid = stateRef.current.cloudAccount?.uid || '';
       const lastSnapProcessed = stateRef.current.lastProcessedSnapId || null;
+      const processedSnapIds = stateRef.current.processedSnapIds || [];
       const pendingSnap = extractLatestPendingSnapFromStore(
         snap.store,
         currUid,
         lastSnapProcessed,
         isSandbox,
-        getServerNowMs()
+        getServerNowMs(),
+        processedSnapIds
       );
       if (pendingSnap) {
         setPendingSnapCutscene((existing) =>
@@ -2655,6 +2659,18 @@ export function App() {
             onComplete={() => {
               setPendingSnapCutscene(null);
               if (isPreviewSnap) return;
+              const currUid = stateRef.current.cloudAccount?.uid || '';
+              const allPendingIds = extractAllPendingSnapIdsFromStore(
+                evStoreSnapshot,
+                currUid,
+                Boolean(seasonInfo.isSandbox),
+                getServerNowMs()
+              );
+              const mergedProcessed = markSnapIdsProcessed([
+                ...(stateRef.current.processedSnapIds || []),
+                ...allPendingIds,
+                targetSnap.snapId,
+              ]);
               setState((prev) => {
                 const next: GameState = {
                   ...prev,
@@ -2665,10 +2681,15 @@ export function App() {
                   seasonalScore: 0,
                   krillionSeasonalScore: 0,
                   upgrades: {},
+                  prestigeShards: 0,
+                  prestigeCount: 0,
+                  prestigeUpgrades: {},
+                  infinityStones: [],
                   combo: 0,
                   comboTimer: 0,
                   frenzyTimer: 0,
                   lastProcessedSnapId: targetSnap.snapId,
+                  processedSnapIds: mergedProcessed,
                   lastSaveTime: Date.now(),
                 };
                 saveGame(next);
@@ -2685,7 +2706,7 @@ export function App() {
               refreshMiniLeaderboard();
               handleNotify(
                 'SNAPPED TO ASH!',
-                `${targetSnap.snappedByUsername} wiped your Coins, Upgrades & Leaderboard Total! (Gems & Skins are safe)`
+                `${targetSnap.snappedByUsername} wiped your Coins, Upgrades, Ascension, Infinity Stones & Leaderboard Total! (Gems & Skins are safe)`
               );
             }}
           />

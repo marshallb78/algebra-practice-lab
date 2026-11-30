@@ -352,6 +352,7 @@ export interface GameState {
   matthewShopTokens?: number;
   infinityStones?: InfinityStoneId[];
   lastProcessedSnapId?: string | null;
+  processedSnapIds?: string[];
   lastEventSummonAtMs?: number;
   unlockedCursors?: string[];
   equippedCursorId?: string | null;

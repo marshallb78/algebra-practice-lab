@@ -55,6 +55,7 @@ export function getHeroSquadSummary(
   let clickBonusPct = 0;
   let cpsBonusPct = 0;
   for (const m of members) {
+    if (m.id === 'classic_matthew') continue;
     const b = RARITY_BONUS[m.rarity] || RARITY_BONUS.common;
     clickBonusPct += b.clickPct;
     cpsBonusPct += b.cpsPct;

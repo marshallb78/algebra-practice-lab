@@ -807,15 +807,71 @@ export interface GlobalEventsStreamSnapshot {
 }
 
 const LOCAL_SNAP_KEY_PREFIX = 'matthew_clicker_infinity_snap_v1';
+const LOCAL_PROCESSED_SNAP_IDS_KEY = 'matthew_clicker_processed_snaps_v1';
+
+export function getLocalProcessedSnapIds(): string[] {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem(LOCAL_PROCESSED_SNAP_IDS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function markSnapIdsProcessed(snapIds: string[]): string[] {
+  const clean = snapIds.filter((id) => typeof id === 'string' && id.length > 0);
+  const merged = Array.from(new Set([...getLocalProcessedSnapIds(), ...clean])).slice(-60);
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(LOCAL_PROCESSED_SNAP_IDS_KEY, JSON.stringify(merged));
+    }
+  } catch {
+    // ignore
+  }
+  return merged;
+}
+
+export function extractAllPendingSnapIdsFromStore(
+  store: Record<string, any> | null | undefined,
+  currentUid: string | null | undefined,
+  isSandbox: boolean,
+  nowMs: number = getServerNowMs()
+): string[] {
+  if (!currentUid || !store || typeof store !== 'object') return [];
+  const ids: string[] = [];
+  for (const [key, val] of Object.entries(store)) {
+    if (!val || typeof val !== 'object' || !key.startsWith('__ev_snap_')) continue;
+    const snap = val as SnapEventRecord;
+    if (
+      snap.snapId &&
+      Boolean(snap.isSandbox) === isSandbox &&
+      nowMs <= (snap.expiresAtMs || 0) &&
+      Array.isArray(snap.victimUids) &&
+      snap.victimUids.includes(currentUid)
+    ) {
+      ids.push(snap.snapId);
+    }
+  }
+  return ids;
+}
 
 export function extractLatestPendingSnapFromStore(
   store: Record<string, any> | null | undefined,
   currentUid: string | null | undefined,
   lastProcessedSnapId: string | null | undefined,
   isSandbox: boolean,
-  nowMs: number = getServerNowMs()
+  nowMs: number = getServerNowMs(),
+  processedSnapIds: string[] = []
 ): SnapEventRecord | null {
   if (!currentUid) return null;
+  const processedSet = new Set<string>([
+    ...(processedSnapIds || []),
+    ...getLocalProcessedSnapIds(),
+  ]);
+  if (lastProcessedSnapId) processedSet.add(lastProcessedSnapId);
+
   const candidates: SnapEventRecord[] = [];
 
   if (store && typeof store === 'object') {
@@ -829,7 +885,7 @@ export function extractLatestPendingSnapFromStore(
         Array.isArray(snap.victimUids) &&
         snap.victimUids.includes(currentUid) &&
         snap.snappedByUid !== currentUid &&
-        snap.snapId !== lastProcessedSnapId
+        !processedSet.has(snap.snapId)
       ) {
         candidates.push(snap);
       }
@@ -847,7 +903,7 @@ export function extractLatestPendingSnapFromStore(
           nowMs <= (snap.expiresAtMs || 0) &&
           Array.isArray(snap.victimUids) &&
           snap.victimUids.includes(currentUid) &&
-          snap.snapId !== lastProcessedSnapId
+          !processedSet.has(snap.snapId)
         ) {
           candidates.push(snap);
         }

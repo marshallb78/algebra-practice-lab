@@ -113,6 +113,7 @@ export function getDefaultGameState(): GameState {
     matthewShopTokens: 0,
     infinityStones: [],
     lastProcessedSnapId: null,
+    processedSnapIds: [],
     lastEventSummonAtMs: 0,
     unlockedCursors: [STARTER_CURSOR_ID],
     equippedCursorId: STARTER_CURSOR_ID,
@@ -241,8 +242,9 @@ export function performSeasonalRollover(
     equippedPetIds: [],
     sealedEggs: {} as any,
     foodInventory: {} as any,
-    infinityStones: (state.infinityStones || []).filter((id) => VALID_INFINITY_STONES.has(id)),
+    infinityStones: [],
     lastProcessedSnapId: state.lastProcessedSnapId || null,
+    processedSnapIds: (state.processedSnapIds || []).slice(-60),
     lastEventSummonAtMs: 0,
     ...(() => {
       const keepShopToken = Boolean(
@@ -592,6 +594,9 @@ export function sanitizeAndValidateGameState(parsed: any): GameState {
       : [],
     lastProcessedSnapId:
       typeof parsed.lastProcessedSnapId === 'string' ? parsed.lastProcessedSnapId : null,
+    processedSnapIds: Array.isArray(parsed.processedSnapIds)
+      ? parsed.processedSnapIds.filter((id: unknown): id is string => typeof id === 'string').slice(-60)
+      : [],
     lastEventSummonAtMs:
       typeof parsed.lastEventSummonAtMs === 'number' && Number.isFinite(parsed.lastEventSummonAtMs)
         ? Math.max(0, parsed.lastEventSummonAtMs)

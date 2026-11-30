@@ -199,6 +199,7 @@ function buildUserCloudPayload(
     matthewShopTokens: state.matthewShopTokens ?? 0,
     infinityStones: state.infinityStones || [],
     lastProcessedSnapId: state.lastProcessedSnapId || null,
+    processedSnapIds: (state.processedSnapIds || []).slice(-60),
     lastEventSummonAtMs: state.lastEventSummonAtMs || 0,
     unlockedCursors: state.unlockedCursors || [],
     equippedCursorId: state.equippedCursorId || null,
@@ -772,6 +773,12 @@ export function reconcileCloudAndLocalState(params: {
       : localState.infinityStones || [],
     lastProcessedSnapId:
       rtdbUser?.lastProcessedSnapId || localState.lastProcessedSnapId || null,
+    processedSnapIds: Array.from(
+      new Set([
+        ...(localState.processedSnapIds || []),
+        ...(Array.isArray(rtdbUser?.processedSnapIds) ? rtdbUser.processedSnapIds : []),
+      ])
+    ).slice(-60),
     lastEventSummonAtMs: Math.max(
       typeof rtdbUser?.lastEventSummonAtMs === 'number' ? rtdbUser.lastEventSummonAtMs : 0,
       localState.lastEventSummonAtMs || 0
