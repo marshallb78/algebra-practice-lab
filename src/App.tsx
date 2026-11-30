@@ -1961,6 +1961,7 @@ export function App() {
         lifetimeCoins: prev.lifetimeCoins + loot.coins,
         seasonalScore: prev.seasonalScore + loot.coins,
         chestsOpened: (prev.chestsOpened || 0) + 1,
+        seasonalChestsOpened: (prev.seasonalChestsOpened || 0) + 1,
         matthewShopTokens: Math.max(
           gotToken ? 1 : 0,
           (prev.matthewShopTokens || 0) + (loot.foundMatthewShopToken ? 1 : 0)
@@ -2042,6 +2043,7 @@ export function App() {
         lifetimeCoins: prev.lifetimeCoins + loot.coins,
         seasonalScore: prev.seasonalScore + loot.coins,
         chestsOpened: (prev.chestsOpened || 0) + 1,
+        seasonalChestsOpened: (prev.seasonalChestsOpened || 0) + 1,
         matthewShopTokens: Math.max(
           gotToken ? 1 : 0,
           (prev.matthewShopTokens || 0) + (loot.foundMatthewShopToken ? 1 : 0)

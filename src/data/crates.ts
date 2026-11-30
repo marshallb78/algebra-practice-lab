@@ -1,5 +1,6 @@
 import {
   CursorDefinition,
+  EXPRESSION_CRATE_CURSORS,
   INFINITY_CRATE_CURSORS,
   NORMAL_CRATE_CURSORS,
   STARK_CRATE_CURSORS,
@@ -7,7 +8,7 @@ import {
 } from './cursors';
 import { getSkinById, Skin } from './skins';
 
-export type CrateType = 'normal' | 'stark' | 'wakanda' | 'infinity';
+export type CrateType = 'normal' | 'stark' | 'wakanda' | 'expressions' | 'infinity';
 
 export interface CratePoolSkinEntry {
   skinId: string;
@@ -119,6 +120,30 @@ export const CRATE_DEFINITIONS: Record<CrateType, CrateDefinition> = {
       { skinId: 'infinity_ultron_matthew', weight: 5, isRarest: true },
     ],
     cursors: INFINITY_CRATE_CURSORS,
+  },
+  expressions: {
+    id: 'expressions',
+    name: 'Expressions Crate',
+    subtitle: '175 Gems • 10 New Expression Skins + 4 New Cursors + Ultra-Rare MYTHIC Mood-Shifter (Changes Every Click!)',
+    image: './images/s3/crates/expressions_crate.png',
+    gemCost: 175,
+    duplicateRefundGems: 70,
+    cursorDropChance: 0.38,
+    rarestSkinId: 'mood_shifter_matthew',
+    rarestCursorId: 'mood_prism_cursor',
+    skins: [
+      { skinId: 'shocked_matthew', weight: 18 },
+      { skinId: 'cool_shades_matthew', weight: 18 },
+      { skinId: 'laughing_tears_matthew', weight: 14 },
+      { skinId: 'rage_matthew', weight: 14 },
+      { skinId: 'sleepy_matthew', weight: 13 },
+      { skinId: 'mind_blown_matthew', weight: 9 },
+      { skinId: 'nerd_matthew', weight: 7 },
+      { skinId: 'sigma_smirk_matthew', weight: 3.5 },
+      { skinId: 'laser_eyes_matthew', weight: 2.5 },
+      { skinId: 'mood_shifter_matthew', weight: 1, isRarest: true },
+    ],
+    cursors: EXPRESSION_CRATE_CURSORS,
   },
 };
 

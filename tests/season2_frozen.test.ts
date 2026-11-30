@@ -412,6 +412,7 @@ describe('Season 2: Frozen Apocalypse Systems & Isolation', () => {
       seasonalScore: 1e65,
       prestigeCount: 50,
       chestsOpened: 55,
+      seasonalChestsOpened: 55,
       zombiesDefeated: 500,
       upgrades: { s2_snowball_pack: 1500 },
     };
@@ -645,7 +646,7 @@ describe('Season 2: Frozen Apocalypse Systems & Isolation', () => {
     expect(CRATE_DEFINITIONS.wakanda.gemCost).toBe(150);
     expect(CRATE_DEFINITIONS.infinity.gemCost).toBe(235);
 
-    expect(ALL_CURSORS.length).toBe(19);
+    expect(ALL_CURSORS.length).toBe(23);
     expect(NORMAL_CRATE_CURSORS.length).toBe(5);
     expect(MARVEL_CURSORS.length).toBe(8);
     expect(STARK_CRATE_CURSORS.length).toBe(3);
@@ -726,7 +727,7 @@ describe('Season 2: Frozen Apocalypse Systems & Isolation', () => {
     expect(tokenValidated.unlockedCursors).toContain('god_cursor');
     expect(tokenValidated.unlockedCursors).toContain('fire_cursor');
     expect(tokenValidated.unlockedCursors).toContain('frosty_cursor');
-    expect(tokenValidated.unlockedCursors?.length).toBe(19);
+    expect(tokenValidated.unlockedCursors?.length).toBe(23);
   });
 
   it('carries gems across seasonal rollover, drops chest eggs ~1 in 3 chests (~33%), and uses custom crate artwork', () => {
@@ -1050,7 +1051,7 @@ describe('Season 2: Frozen Apocalypse Systems & Isolation', () => {
     const validatedS2 = sanitizeAndValidateGameState(tokenHolderS2);
     expect(validatedS2.hasMatthewShopToken).toBe(true);
     expect(validatedS2.matthewShopTokens).toBeGreaterThanOrEqual(1);
-    expect(validatedS2.unlockedCursors?.length).toBe(19);
+    expect(validatedS2.unlockedCursors?.length).toBe(23);
     for (const shopSkin of ITEM_SHOP_SKINS) {
       expect(validatedS2.unlockedSkins).toContain(shopSkin.id);
     }
@@ -1224,7 +1225,7 @@ describe('Season 2: Frozen Apocalypse Systems & Isolation', () => {
       expect(PLAYER_TRIGGERABLE_EVENTS.find((e) => e.type === 'golden_rain')?.excludeSummoner).toBe(false);
 
       // Season 3: 44 Marvel Skins (Spider-Man trimmed to Classic, Miles, Gwen), 2-tier Major/Minor skin categories, 6 Infinity Stones & offline Snap detection
-      expect(ALL_MARVEL_SKINS.length).toBe(44);
+      expect(ALL_MARVEL_SKINS.length).toBe(54);
       expect(SKIN_CATEGORIES_TREE.map((c) => c.id)).toEqual(['og', 'frozen_apocalypse', 'marvel']);
       expect(SKIN_CATEGORIES_TREE[1].minors.some((m) => m.id === 's2_food')).toBe(true);
       expect(INFINITY_STONES.length).toBe(6);

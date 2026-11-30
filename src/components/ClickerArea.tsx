@@ -12,6 +12,7 @@ import {
 import { AntiAutoclickerGuard } from '../utils/antiAutoclicker';
 import { FrozenBackground } from './s2/FrozenBackground';
 import { MarvelBackground } from './s3/MarvelBackground';
+import { EXPRESSION_CYCLE_IMAGES } from '../data/season3Skins';
 import { getHeroSquadSummary } from '../data/heroSquad';
 import {
   MarvelArenaHud,
@@ -115,6 +116,7 @@ export const ClickerArea: React.FC<ClickerAreaProps> = ({
     { id: number; x: number; y: number; cursorId: string; accentColor: string }[]
   >([]);
   const [imgSrcOverride, setImgSrcOverride] = useState<string | null>(null);
+  const [moodExpressionIndex, setMoodExpressionIndex] = useState<number>(0);
   const [showSkinLadderModal, setShowSkinLadderModal] = useState<boolean>(false);
   const [giantWaveClicks, setGiantWaveClicks] = useState<{ waveIndex: number; clicks: number }>({
     waveIndex: -1,
@@ -438,6 +440,13 @@ export const ClickerArea: React.FC<ClickerAreaProps> = ({
     particleEngine.emitClick(clientX, clientY, isCrit, isCrit ? 14 : 9);
     triggerRestartableBounce(isCrit);
 
+    if (equippedSkin.id === 'mood_shifter_matthew' && EXPRESSION_CYCLE_IMAGES.length > 1) {
+      setMoodExpressionIndex((prev) => {
+        const step = 1 + Math.floor(Math.random() * (EXPRESSION_CYCLE_IMAGES.length - 1));
+        return (prev + step) % EXPRESSION_CYCLE_IMAGES.length;
+      });
+    }
+
     const floatId = Date.now() + Math.random();
     const floatX = clientX + (Math.random() - 0.5) * 60;
     const floatY = clientY - 42;
@@ -600,7 +609,11 @@ export const ClickerArea: React.FC<ClickerAreaProps> = ({
     goalPercent = skinProgress.percent;
   }
 
-  const activeSpriteUrl = imgSrcOverride || equippedSkin.image;
+  const activeSpriteUrl =
+    imgSrcOverride ||
+    (equippedSkin.id === 'mood_shifter_matthew'
+      ? EXPRESSION_CYCLE_IMAGES[moodExpressionIndex % EXPRESSION_CYCLE_IMAGES.length]
+      : equippedSkin.image);
 
   const giantClicksRemaining =
     currentWave && currentWave.giantMatthewAvailable

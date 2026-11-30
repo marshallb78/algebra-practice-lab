@@ -843,13 +843,14 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
-                    {(['normal', 'stark', 'wakanda', 'infinity'] as CrateType[]).map((ctype) => {
+                    {(['normal', 'stark', 'wakanda', 'expressions', 'infinity'] as CrateType[]).map((ctype) => {
                       const spec = CRATE_DEFINITIONS[ctype];
                       const canAfford = hasShopToken || state.gems >= spec.gemCost;
                       const crateAccentMap: Record<CrateType, string> = {
                         normal: '#f59e0b',
                         stark: '#ef4444',
                         wakanda: '#a855f7',
+                        expressions: '#ec4899',
                         infinity: '#eab308',
                       };
                       const accentColor = crateAccentMap[ctype];

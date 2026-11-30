@@ -24,6 +24,7 @@ export type SkinCategory =
   | 'live_event_s2'
   | 'marvel_common'
   | 'marvel_uncommon'
+  | 'marvel_expressions'
   | 'marvel_rare'
   | 'marvel_epic'
   | 'marvel_legendary'
@@ -358,6 +359,7 @@ export interface GameState {
   equippedCursorId?: string | null;
   cratesOpened?: number;
   chestsOpened: number;
+  seasonalChestsOpened?: number;
   zombiesDefeated: number;
   zombiesStolenCoins: number;
   zombieHitsTaken?: number;

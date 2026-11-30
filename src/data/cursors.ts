@@ -1,4 +1,4 @@
-export type CursorCrateType = 'normal' | 'frost' | 'stark' | 'wakanda' | 'infinity' | 'starter';
+export type CursorCrateType = 'normal' | 'frost' | 'stark' | 'wakanda' | 'infinity' | 'expressions' | 'starter';
 export type CursorRarity = 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
 
 export interface CursorDefinition {
@@ -319,6 +319,71 @@ export const CURSORS: CursorDefinition[] = [
     ascensionBonusPerShard: 0.03,
     freezeImmune: true,
   },
+
+  // ================= EXPRESSIONS CRATE CURSORS (4 TOTAL) =================
+  {
+    id: 'joy_pointer_cursor',
+    name: 'Joy Pointer Cursor',
+    crateType: 'expressions',
+    rarity: 'Common',
+    dropWeight: 42,
+    description: 'Cheerful golden comic pointer with starlight trail.',
+    abilitySummary: '+20% Click Power • +15% CPS',
+    image: './images/cursors/joy_pointer_cursor.png',
+    accentColor: '#fde047',
+    glowColor: 'rgba(253, 224, 71, 0.72)',
+    clickMultiplierBonus: 0.2,
+    cpsMultiplierBonus: 0.15,
+  },
+  {
+    id: 'rage_fist_cursor',
+    name: 'Rage Pointer Cursor',
+    crateType: 'expressions',
+    rarity: 'Rare',
+    dropWeight: 28,
+    description: 'Blazing crimson rage-charged pointer for fierce critical hits.',
+    abilitySummary: '+45% Click Power • +35% CPS • +6% Crit',
+    image: './images/cursors/rage_fist_cursor.png',
+    accentColor: '#f43f5e',
+    glowColor: 'rgba(244, 63, 94, 0.85)',
+    clickMultiplierBonus: 0.45,
+    cpsMultiplierBonus: 0.35,
+    critChanceBonus: 0.06,
+  },
+  {
+    id: 'mind_blown_cursor',
+    name: 'Mind-Blown Cursor',
+    crateType: 'expressions',
+    rarity: 'Epic',
+    dropWeight: 20,
+    description: 'Cosmic galaxy brain-wave pointer cracking through limits.',
+    abilitySummary: '+75% Click Power • +65% CPS • +8% Crit • +0.015/Shard',
+    image: './images/cursors/mind_blown_cursor.png',
+    accentColor: '#a855f7',
+    glowColor: 'rgba(168, 85, 247, 0.88)',
+    clickMultiplierBonus: 0.75,
+    cpsMultiplierBonus: 0.65,
+    critChanceBonus: 0.08,
+    ascensionBonusPerShard: 0.015,
+  },
+  {
+    id: 'mood_prism_cursor',
+    name: 'Mood Prism Cursor',
+    crateType: 'expressions',
+    rarity: 'Mythic',
+    dropWeight: 10,
+    description: 'Iridescent rainbow-prism pointer radiating infinite expression energy!',
+    abilitySummary: '+120% Click • +100% CPS • +12% Crit • Melts Freeze!',
+    image: './images/cursors/mood_prism_cursor.png',
+    accentColor: '#ec4899',
+    glowColor: 'rgba(236, 72, 153, 0.95)',
+    clickMultiplierBonus: 1.2,
+    cpsMultiplierBonus: 1.0,
+    critChanceBonus: 0.12,
+    critMultiplierBonus: 0.75,
+    ascensionBonusPerShard: 0.025,
+    freezeImmune: true,
+  },
 ];
 
 const LEGACY_CURSOR_MIGRATION: Record<string, string> = {
@@ -342,6 +407,7 @@ export const FROST_CRATE_CURSORS = CURSORS.filter((c) => c.crateType === 'frost'
 export const STARK_CRATE_CURSORS = CURSORS.filter((c) => c.crateType === 'stark');
 export const WAKANDA_CRATE_CURSORS = CURSORS.filter((c) => c.crateType === 'wakanda');
 export const INFINITY_CRATE_CURSORS = CURSORS.filter((c) => c.crateType === 'infinity');
+export const EXPRESSION_CRATE_CURSORS = CURSORS.filter((c) => c.crateType === 'expressions');
 export const MARVEL_CURSORS = CURSORS.filter(
   (c) => c.crateType === 'stark' || c.crateType === 'wakanda' || c.crateType === 'infinity'
 );

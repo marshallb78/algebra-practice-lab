@@ -15,6 +15,7 @@ import {
   MARVEL_EPIC_SKINS,
   MARVEL_LEGENDARY_SKINS,
   MARVEL_MYTHIC_SKINS,
+  EXPRESSION_SKINS,
 } from './season3Skins';
 
 export * from './season2Skins';
@@ -810,6 +811,11 @@ export const SKIN_CATEGORIES_TREE: SkinMajorCategorySpec[] = [
         id: 'marvel_legendary',
         label: 'Gods & Cosmic Forces',
         skinIds: MARVEL_LEGENDARY_SKINS.map((s) => s.id),
+      },
+      {
+        id: 'marvel_expressions',
+        label: 'Expressions Crate',
+        skinIds: EXPRESSION_SKINS.map((s) => s.id),
       },
       {
         id: 'marvel_mythic',

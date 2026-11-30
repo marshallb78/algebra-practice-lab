@@ -205,6 +205,7 @@ function buildUserCloudPayload(
     equippedCursorId: state.equippedCursorId || null,
     cratesOpened: state.cratesOpened || 0,
     chestsOpened: state.chestsOpened || 0,
+    seasonalChestsOpened: state.seasonalChestsOpened || 0,
     zombiesDefeated: 0,
     zombiesStolenCoins: 0,
     zombieHitsTaken: 0,

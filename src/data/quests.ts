@@ -169,7 +169,7 @@ export function getQuestProgress(
       current = state.prestigeCount;
       break;
     case 'chests_opened':
-      current = state.chestsOpened || 0;
+      current = state.seasonalChestsOpened || 0;
       break;
     case 'zombies_defeated':
       current = state.zombiesDefeated || 0;

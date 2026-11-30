@@ -121,6 +121,21 @@ export function getDailyMarvelShopRotation(dateStr: string, count = 5): Skin[] {
   return out;
 }
 
+export const EXPRESSION_SKINS: Skin[] = [
+  makeMarvelSkin('shocked_matthew', 'Shocked Matthew', 'Common', 'marvel_expressions', 'Wide-eyed jaw-dropped surprise! From the Expressions Crate.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'gold'),
+  makeMarvelSkin('cool_shades_matthew', 'Cool Shades Matthew', 'Common', 'marvel_expressions', 'Sleek black shades and an effortless grin.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'royal'),
+  makeMarvelSkin('laughing_tears_matthew', 'Laughing Tears Matthew', 'Rare', 'marvel_expressions', 'Crying-laughing pure comedy energy.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'gold'),
+  makeMarvelSkin('rage_matthew', 'Rage Matthew', 'Rare', 'marvel_expressions', 'Glowing crimson rage mode with clenched teeth.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'lava'),
+  makeMarvelSkin('sleepy_matthew', 'Sleepy Matthew', 'Rare', 'marvel_expressions', 'Big yawn and tiny sleeping cap mid-grind.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'ice'),
+  makeMarvelSkin('mind_blown_matthew', 'Mind-Blown Matthew', 'Epic', 'marvel_expressions', 'Cosmic galaxy sparks erupting above Matthew.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'space'),
+  makeMarvelSkin('nerd_matthew', 'Nerd Matthew', 'Epic', 'marvel_expressions', 'Thick black frames and maximum big-brain smirk.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'royal'),
+  makeMarvelSkin('sigma_smirk_matthew', 'Sigma Smirk Matthew', 'Legendary', 'marvel_expressions', 'Chiseled gold-and-cyan rim-lit eyebrow raise.', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'space'),
+  makeMarvelSkin('laser_eyes_matthew', 'Laser Eyes Matthew', 'Legendary', 'marvel_expressions', 'Blazing crimson-gold laser beams from both eyes!', 'Expressions Crate', { type: 'chest_drop', target: 1, description: 'Expressions Crate' }, 'infernal'),
+  makeMarvelSkin('mood_shifter_matthew', 'Mood-Shifter Matthew', 'Mythic', 'marvel_expressions', 'MYTHIC: Changes Matthew’s expression EVERY time you press him!', 'Expressions Crate (Ultra-Rare!)', { type: 'chest_drop', target: 1, description: 'Expressions Crate (Mythic!)' }, 'space'),
+];
+
+export const EXPRESSION_CYCLE_IMAGES: string[] = EXPRESSION_SKINS.map((s) => s.image);
+
 export const ALL_MARVEL_SKINS: Skin[] = [
   ...MARVEL_COMMON_SKINS,
   ...MARVEL_UNCOMMON_SKINS,
@@ -128,4 +143,5 @@ export const ALL_MARVEL_SKINS: Skin[] = [
   ...MARVEL_EPIC_SKINS,
   ...MARVEL_LEGENDARY_SKINS,
   ...MARVEL_MYTHIC_SKINS,
+  ...EXPRESSION_SKINS,
 ];
