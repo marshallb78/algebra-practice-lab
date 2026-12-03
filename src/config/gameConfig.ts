@@ -5,6 +5,7 @@
  */
 
 export const GAME_VERSION = '1.3.0';
+export const COMPLETE_DOWNTIME_MODE = true;
 
 export const TIMEZONE_CONFIG = {
   /** Authoritative IANA timezone used for Weekly Seasons, Friday Live Event, and Downtime */

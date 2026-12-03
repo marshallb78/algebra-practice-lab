@@ -35,6 +35,7 @@ import {
   evaluateMatthewStormState,
 } from './utils/scheduleEngine';
 import {
+  COMPLETE_DOWNTIME_MODE,
   MATTHEW_STORM_CONFIG,
   SEASON_CONFIG,
   SEASON_2_CONFIG,
@@ -2212,6 +2213,28 @@ export function App() {
     });
     setShowAccountModal(true);
   };
+
+  if (COMPLETE_DOWNTIME_MODE) {
+    return (
+      <div className="fixed inset-0 z-[200] bg-[#04020d] text-slate-100 flex items-center justify-center p-6 select-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(168,85,247,0.28),rgba(0,112,243,0.16)_45%,rgba(2,6,23,0.98)_80%)] pointer-events-none" />
+        <div className="relative z-10 w-full max-w-xl rounded-3xl bg-[#0c0a1d]/95 border-2 border-cyan-400/50 p-8 text-center shadow-[0_0_90px_rgba(0,240,255,0.25)]">
+          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-black uppercase tracking-[0.2em]">
+            Server Migration Active
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-300 uppercase tracking-tight mt-4">
+            Complete Downtime
+          </h1>
+          <p className="text-sm font-bold text-slate-300 mt-3 max-w-md mx-auto leading-relaxed">
+            Matthew Clicker is currently in complete server downtime while accounts and saves are being moved to the new G+3 server.
+          </p>
+          <div className="mt-6 p-4 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs font-bold text-slate-400">
+            Please play Matthew Clicker through the G+3 portal once server transfers are complete.
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-screen h-screen bg-[#0c0f1d] text-slate-100 flex flex-col lg:flex-row overflow-hidden font-chunky noise-overlay">
